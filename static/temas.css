@@ -1,0 +1,54 @@
+:root[data-theme="blue"] {
+  --green:#315a83; --deep:#18334e; --gold:#8bc9e7; --tone:#416c99;
+}
+:root[data-theme="purple"] {
+  --green:#694c87; --deep:#3b285b; --gold:#d8b8ec; --tone:#785a98;
+}
+:root[data-theme="red"] {
+  --green:#8e5047; --deep:#653831; --gold:#edb879; --tone:#a45c50;
+}
+:root[data-theme="slate"] {
+  --green:#3c656a; --deep:#26333e; --gold:#a9d8bd; --tone:#426e73;
+}
+
+:root[data-theme] {
+  --bg:color-mix(in srgb,var(--green) 5%,white);
+  --border:color-mix(in srgb,var(--green) 23%,white);
+  --ink:var(--deep);
+  --muted:color-mix(in srgb,var(--deep) 77%,white);
+  --soft:color-mix(in srgb,var(--green) 10%,white);
+  accent-color:var(--green);
+}
+[data-theme] header {background:linear-gradient(110deg,var(--deep),var(--tone))}
+[data-theme] header p {color:white}
+[data-theme] :is(button,select,input[type=text],.mongge-helper,textarea) {border-color:var(--border)}
+[data-theme] :is(.label,.result .desc) {color:var(--ink)}
+[data-theme] :is(.counter,.badge,.pill.good,.checks label:hover,.result:hover,.mongge-helper,button:not(.primary,.selected):hover) {
+  background:var(--soft); color:var(--deep);
+}
+[data-theme] .result.active {background:var(--soft); border-color:var(--green)}
+[data-theme] button.primary:hover {background:var(--deep)}
+
+header {flex-wrap:wrap}
+#portal-theme:focus-visible {outline:3px solid var(--gold); outline-offset:2px}
+@media(max-width:690px) {
+  .head-actions {width:100%; align-items:center; justify-content:space-between}
+  header > div:first-of-type {flex:1; min-width:0}
+  .notice {overflow-wrap:anywhere}
+  #personalizar, #refresh {padding:9px 6px; font-size:13px}
+}
+header > div:first-of-type {min-width:0; overflow-wrap:anywhere; flex:1 1 270px}
+#apariencia {color:var(--ink); width:min(440px,94vw); border:1px solid var(--border); border-radius:16px; padding:22px; box-shadow:0 12px 50px #0003}
+#apariencia::backdrop {background:#0b152658}
+#apariencia form {display:grid; gap:13px; grid-template-columns:minmax(0,1fr)}
+#apariencia h2 {margin:0; font-size:20px; color:var(--green)}
+#apariencia label {font-weight:600; min-width:0}
+#apariencia :is(select,input:not([type=checkbox])) {display:block; width:100%; margin-top:4px; font-weight:400}
+.logo-row,.brand-actions {display:flex; align-items:center; gap:12px}
+.brand-actions {justify-content:space-between; flex-wrap:wrap}
+#logo-preview {width:52px; height:52px; object-fit:contain}
+#brand-status {color:var(--ink)}
+[data-style=classic] :is(.panel,.result,#apariencia) {border-radius:6px; border-width:2px; box-shadow:0 3px 6px #0001}
+[data-style=classic] :is(button,select) {border-radius:5px; background-image:linear-gradient(#ffffff12,#00000008); box-shadow:inset 0 1px #ffffff42,0 2px 0 #0002}
+[data-style=classic] button:active {box-shadow:inset 0 2px 4px #0002}
+[data-reduced] *,[data-reduced] *::before,[data-reduced] *::after {animation:none!important; transition:none!important; scroll-behavior:auto!important}

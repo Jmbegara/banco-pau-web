@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Banco PAU · Plegado de pletina · Madrid 2025-2026 Modelo 2.1</title>
+  <link rel="stylesheet" href="../../../Visor3D/familias/transformaciones_espaciales/visor_transformaciones.css">
+</head>
+<body>
+  <div class="app">
+    <header class="brand">
+      <span class="mark">▣</span>
+      <div><strong>Banco PAU · Dibujo Técnico</strong><small>Laboratorio de geometría descriptiva · Visores 3D</small></div>
+      <div class="brand-right">Transformaciones espaciales</div>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="overline">Madrid · 2025–2026 · Modelo · Ejercicio 2.1</div>
+        <h1>Plegado de una pletina rectangular alrededor de MN</h1>
+        <p>Giro rígido de 90°: porción <b>ABMN fija</b> y porción <b>MNDC móvil</b>.</p>
+      </section>
+      <section class="step-rail">
+        <div class="rail-header"><b>Pasos de construcción</b><span>El paso elegido se refleja en el espacio y sobre el enunciado.</span><button class="plain" id="toggleExplanation">Ocultar explicación</button></div>
+        <div id="steps" class="step-grid"></div>
+        <div id="stepExplanation" class="step-explanation"></div>
+      </section>
+      <div class="main-grid">
+        <section class="panel scene-panel">
+          <div class="panel-head"><div><h2>Espacio tridimensional</h2><small>PH delante · PV detrás · Charnela MN en planta</small></div>
+            <div class="toolbar">
+              <button class="view-btn active" data-view="perspective">Perspectiva</button>
+              <button class="view-btn" data-view="top">Planta</button>
+              <button class="view-btn" data-view="front">Alzado</button>
+              <button class="view-btn" data-view="right">Perfil derecho</button>
+              <button class="view-btn" data-view="left">Perfil izquierdo</button>
+              <button class="view-btn" id="orbitToggle">Ocultar órbita</button>
+              <button class="view-btn" id="resetView">Restablecer</button>
+            </div>
+          </div>
+          <div class="canvas-holder"><canvas id="view3d" aria-label="Pletina espacial que gira 90 grados alrededor de MN"></canvas>
+            <div class="orbit-label" id="orbitLabel">ÓRBITA VIRTUAL</div>
+            <div class="legend"><div><i style="background:#63ccf4"></i>Parte fija ABMN</div><div><i style="background:#f6b36f"></i>Parte móvil MNDC</div><div><i style="background:#f7e272"></i>Eje MN</div><div><i style="background:#5de6bd"></i>PH · <i style="background:#aa9aff"></i>PV</div></div>
+            <div class="hint">Dentro de la órbita: girar · Fuera: roll · Rueda pulsada: encuadrar · Rueda: zoom</div>
+          </div>
+        </section>
+        <section class="panel side-panel">
+          <div class="tabs" role="tablist" aria-label="Panel lateral"><button class="tab active" data-tab="statement">Enunciado</button><button class="tab" data-tab="construction">Construcción</button><button class="tab" data-tab="details">Detalles</button></div>
+          <div class="tabbody active" id="panel-statement"><div class="actions"><button id="toggleSolution">Mostrar solución</button><button id="toggleOriginal">Ocultar enunciado</button><button id="expand">Ampliar</button></div><div class="source-frame" id="sourceframe"><canvas id="sourceCanvas" width="1348" height="960"></canvas></div><div class="source-note"><b>Comprobación:</b> al plegar 90°, la proyección horizontal de MNDC queda alineada con M₁N₁. El alzado muestra la cota de D′ y C′.</div></div>
+          <div class="tabbody" id="panel-construction"><div class="setting-group"><h3>Ángulo de plegado</h3><div class="angle-row"><input type="range" id="angle" min="0" max="90" step="1" value="90"><strong id="angleOut">90°</strong></div><div class="action-row"><button id="playFold">Animar plegado</button><button id="resetAngle">Volver a 90°</button></div><p class="muted">Puedes detener el giro en cualquier ángulo para observar cómo cambian las dos proyecciones.</p></div><div class="setting-group"><h3>Visibilidad de los elementos</h3><div class="checks"><label><input type="checkbox" id="showFixed" checked> Porción fija ABMN</label><label><input type="checkbox" id="showMobile" checked> Porción móvil MNDC</label><label><input type="checkbox" id="showAxis" checked> Charnela MN</label><label><input type="checkbox" id="showPH" checked> Plano horizontal PH</label><label><input type="checkbox" id="showPV" checked> Plano vertical PV</label><label><input type="checkbox" id="showOriginal"> Posición inicial (auxiliar)</label><label><input type="checkbox" id="projPH"> Proyecciones sobre PH</label><label><input type="checkbox" id="projPV"> Proyecciones sobre PV</label><label><input type="checkbox" id="projectors"> Proyectantes</label><label><input type="checkbox" id="labels" checked> Etiquetas de vértices</label></div></div><div class="setting-group"><h3>Opacidad de las superficies</h3><div class="angle-row"><input id="opacity" type="range" min="0" max="100" value="78" step="5"><strong id="opacityOut">78%</strong></div></div></div>
+          <div class="tabbody" id="panel-details"><div class="setting-group"><h3>Fundamento geométrico</h3><p>Una rotación espacial conserva longitudes, ángulos y distancias al eje de giro. Los puntos N y M permanecen fijos. La parte giratoria describe un movimiento rígido de 90° alrededor de MN.</p><p>La planta final de la porción móvil se reduce a una recta porque el plano resultante es perpendicular a PH.</p></div><div class="setting-group"><h3>Comprobaciones</h3><div id="checksOutput" class="verification"></div></div><div class="setting-group"><h3>Referencias del lote</h3><p>Ejercicio: <code>2025-2026|MODELO|MADRID|2.1</code></p><p>Se incluyen el enunciado, la solución oficial y los criterios del ZIP original.</p><button id="showOfficial">Ver solución oficial</button><button id="showCriteria">Ver criterios</button><button id="returnStatement">Volver al enunciado</button></div><div id="extraImage" class="extra-image"></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script>window.PAU_TRANSFORM_CONFIG = {"schemaVersion":"1.0","familia":"transformaciones_espaciales","tipo":"giro_rigido_en_torno_recta","id":"2025-2026|MODELO|MADRID|2.1","filename":"DTII_2025_2026_MADRID_MODELO_2_1.html","titulo":"Plegado de una pletina rectangular 90° alrededor de MN","subtitulo":"Madrid · 2025-2026 · Modelo · Ejercicio 2.1","enunciado":"Una pletina rectangular ABCD se dobla 90° alrededor de una arista MN, permaneciendo inmutable la porción ABMN.","source":"Lote_Visores3D_20261108_215145.zip","image":{"w":1348,"h":960,"lineaTierraY":403,"origenX":349},"geometria":{"vertices":{"A":[0,142,0],"B":[0,355,0],"N":[142,142,0],"M":[355,355,0],"C":[568,355,0],"D":[568,142,0]},"poligonoFijo":["A","B","M","N"],"poligonoMovil":["N","M","C","D"],"eje":["N","M"],"anguloFinalGrados":90,"sentido":"negativo_alrededor_de_NM"},"pasos":[{"titulo":"Datos","descripcion":"Situamos la pletina ABCD sobre PH: planta en verdadera magnitud y alzado coincidente con la línea de tierra."},{"titulo":"Charnela MN","descripcion":"Diferenciamos ABMN, que queda fija, de MNDC, que girará rígidamente alrededor de la arista MN."},{"titulo":"Plegado","descripcion":"Giramos progresivamente la porción MNDC. Cada uno de sus puntos describe una circunferencia en un plano perpendicular al eje MN."},{"titulo":"Giro de 90°","descripcion":"Tras el giro de 90°, MNDC queda en un plano proyectante horizontal: su planta se reduce a la recta de su eje."},{"titulo":"Proyecciones","descripcion":"Obtenemos las posiciones C′ y D′: sus plantas están alineadas con M₁N₁ y sus alzados se elevan según el giro."},{"titulo":"Resultado final","descripcion":"Conservamos ABMN y unimos N–D′–C′–M. Comprobamos los 90°, las longitudes invariantes y las proyecciones sobre PH y PV."}]};</script>
+  <script src="../../../Visor3D/familias/transformaciones_espaciales/visor_transformaciones.js"></script>
+</body>
+</html>

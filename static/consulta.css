@@ -1,0 +1,19 @@
+.hero {max-width:980px}
+#web-actions {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:26px 0}
+#web-actions button {text-align:left;padding:24px;border-radius:14px}
+#web-actions strong {display:block;font-size:21px;margin-bottom:6px}
+#web-actions button:disabled {opacity:.65;cursor:wait}
+#web-actions button:focus-visible {outline:3px solid var(--gold);outline-offset:3px}
+#mobile-filters {display:none}
+.grid>* {min-width:0}
+.toolbar {flex-wrap:wrap}
+@media(max-width:850px) {
+  #mobile-filters {display:block;width:100%;margin-bottom:10px}
+  .grid {grid-template-columns:minmax(0,1fr)}
+  .viewer-panel {grid-column:1}
+  .grid:not(.expanded) aside {display:none}
+  .result-list {max-height:34vh;min-height:145px}
+  .toolbar select {max-width:100%}
+  .viewer {height:42vh}
+  input,select {font-size:16px}
+}

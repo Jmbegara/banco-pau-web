@@ -1,0 +1,74 @@
+/* PAU Visual UI v0.2 | Un solo componente, tema SOLO de interfaz, NO geometria */
+:root {
+ --paubrand-primary:#14543b; --paubrand-primary2:#237052; --paubrand-accent:#e9c64b;
+ --paubrand-ink:#effaf1; --paubrand-outline:#91c9ab;
+ --paubrand-bg:#0b1718; --paubrand-surface:#132923; --paubrand-surface2:#18382c;
+ --paubrand-border:#2d604c; --paubrand-button:#1a3b31; --paubrand-hover:#225243;
+ --paubrand-text:#e6f4eb; --paubrand-muted:#b2c9bd;
+}
+.portal-header.paubrand-enabled,.demo-head.paubrand-enabled {
+ background:linear-gradient(112deg,var(--paubrand-primary),var(--paubrand-primary2))!important;
+ border-bottom:4px solid var(--paubrand-accent)!important;color:var(--paubrand-ink)!important;
+}
+.portal-header.paubrand-enabled .portal-brand-text,
+.portal-header.paubrand-enabled .portal-brand-text>* {color:var(--paubrand-ink)!important}
+.portal-header.paubrand-enabled .portal-logo,.demo-head.paubrand-enabled .logo {object-fit:contain;max-height:64px;max-width:76px}
+.paubrand-settings-link {display:inline-flex!important;align-items:center;gap:6px;border:1px solid var(--paubrand-outline)!important;border-radius:8px;padding:8px 11px;color:var(--paubrand-ink)!important;background:rgba(255,255,255,.09);text-decoration:none;font:600 13px system-ui;white-space:nowrap;margin-left:auto}
+.paubrand-settings-link:hover {background:rgba(255,255,255,.18)}
+
+/* UNA sola clase en body permite activar/desactivar la extension del tema sin tocar la escena */
+body.paubrand-theme-ui {background:var(--paubrand-bg)!important;color:var(--paubrand-text)!important}
+body.paubrand-theme-ui :is(.panel,.card,.lower-panel,.config-panel,.details-panel) {
+ background:var(--paubrand-surface)!important;
+ border-color:var(--paubrand-border)!important;
+ color:var(--paubrand-text)!important;
+}
+body.paubrand-theme-ui :is(.panel-head,.panel-header,.panel-title-bar,.tool-bar,.toolbar,.controls-panel,.tabs,.tabbar,.rail,.tab-rail) {
+ background:var(--paubrand-surface2)!important;
+ border-color:var(--paubrand-border)!important;
+ color:var(--paubrand-text)!important;
+}
+body.paubrand-theme-ui :is(.btn,.tools button,.tabs button,.tabbar button,.step,.steps button,.paubrand-demo-button) {
+ background:var(--paubrand-button)!important;
+ border-color:var(--paubrand-border)!important;
+ color:var(--paubrand-text)!important;
+}
+body.paubrand-theme-ui :is(.btn,.tools button,.tabs button,.tabbar button,.step,.steps button,.paubrand-demo-button):hover {
+ background:var(--paubrand-hover)!important;
+}
+body.paubrand-theme-ui :is(.btn.primary,.btn.active,.btn.on,.tabs .active,.tabbar .active,.step.active,.steps button.active,button[aria-selected="true"],.paubrand-demo-button.selected) {
+ background:var(--paubrand-primary2)!important;
+ border-color:var(--paubrand-accent)!important;
+ color:var(--paubrand-ink)!important;
+}
+body.paubrand-theme-ui :is(.caption,.note,.subtle,.hint,.panel small,.panel-head small,.demo-head small) {color:var(--paubrand-muted)!important}
+body.paubrand-theme-ui :is(.explain,.step-description,.source-note,.inner-panel,.checks,.floating) {
+ background-color:var(--paubrand-surface2)!important;
+ border-color:var(--paubrand-border)!important;
+ color:var(--paubrand-text)!important;
+}
+body.paubrand-theme-ui .sketch {background:linear-gradient(135deg,var(--paubrand-bg),var(--paubrand-surface2))!important}
+/* EXCLUSIONES DELIBERADAS: canvas, svg, .source-frame, imagenes, geometria PH/PV y enunciados. */
+body.paubrand-reduce-motion *,body.paubrand-reduce-motion *::before,body.paubrand-reduce-motion *::after {animation-duration:0s!important;transition-duration:0s!important}
+
+/* Visores definitivos: estilos de componentes adicionales, sin alterar los canvas. */
+body.paubrand-theme-ui :is(.head,.rail-tabs,.rail-tab,.tab,.step-dock,.step-dock-top,.step-rail,.step-explanation,.source-actions,.actions,.source-note,.inner,.intro,.exercise-context,.control-section,.setting-group) {
+ border-color:var(--paubrand-border)!important;
+}
+body.paubrand-theme-ui :is(.head,.rail-tabs,.step-dock-top,.rail-tab:not(.is-active),.tab:not(.active),.control-section) {
+ background:var(--paubrand-surface2)!important;color:var(--paubrand-text)!important;
+}
+body.paubrand-theme-ui :is(.rail-tab,.tab,.step-arrow,.view-btn,.source-actions button,.actions button,.plain) {
+ border-color:var(--paubrand-border)!important;color:var(--paubrand-text)!important;
+}
+body.paubrand-theme-ui :is(.rail-tab.is-active,.tab.active,.view-btn.active,.step.active,.step.is-active) {
+ background:var(--paubrand-primary2)!important;border-color:var(--paubrand-accent)!important;color:var(--paubrand-ink)!important;
+}
+body.paubrand-theme-ui :is(.source-note,.step-explanation,.step-dock,.intro,.exercise-context,.setting-group) {color:var(--paubrand-text)!important}
+body.paubrand-theme-ui .right-rail {background:var(--paubrand-surface)!important}
+header.brand.paubrand-enabled {background:linear-gradient(112deg,var(--paubrand-primary),var(--paubrand-primary2))!important;border-bottom:4px solid var(--paubrand-accent)!important}
+header.brand.paubrand-enabled .paubrand-logo {width:58px;height:58px;object-fit:contain;flex:0 0 auto}
+.paubrand-reapply {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;padding:10px 12px;border:1px solid var(--paubrand-border,#506474);border-radius:8px;color:var(--paubrand-text,#edf5fd);background:var(--paubrand-surface2,#172b3b)}
+.paubrand-reapply button {background:var(--paubrand-button,#253e50);color:var(--paubrand-text,#edf5fd);padding:7px 10px;border:1px solid var(--paubrand-border,#49677c);border-radius:7px;cursor:pointer}
+.paubrand-reapply small {color:var(--paubrand-muted,#bcd0dd)}
+/* 3D canvas, 2D canvas, sus fondos e imagenes originales no se recolorean. */
