@@ -43,7 +43,8 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
   <section class="view"><div class="view-head"><strong>VISUALIZACIÓN ESPACIAL · 3D</strong><span class="meta">Plano original π + plano homólogo π′</span></div>
    <div class="render" id="render3"><canvas id="c3"></canvas><div class="caption">Arrastrar: órbita · Rueda: zoom · Mayús/ botón derecho: desplazar</div></div>
    <div class="view-controls">
-    <div class="control-col"><div class="kicker">Vistas y encuadre</div><div class="buttons"><button class="btn" data-view="iso">Isométrica</button><button class="btn" data-view="top">Planta</button><button class="btn" data-view="front">Frontal</button></div><div class="buttons"><button class="btn" id="z3plus">Zoom +</button><button class="btn" id="z3minus">Zoom −</button><button class="btn" id="fit3">Encajar 3D</button></div><label class="check"><input id="texOn" type="checkbox" checked> Enunciado adherido al plano π</label><div class="buttons"><button class="btn" data-tex="drawing">Zona gráfica</button><button class="btn" data-tex="full">Página completa</button></div></div>
+    <div class="control-col"><div class="kicker">Vistas y encuadre</div><div class="buttons"><button class="btn" data-view="iso">Isométrica</button><button class="btn" data-view="top">Planta</button><button class="btn" data-view="front">Frontal</button></div><div class="buttons"><button class="btn" id="z3plus">Zoom +</button><button class="btn" id="z3minus">Zoom −</button><button class="btn" id="fit3">Encajar 3D</button></div><label class="check"><input id="texOn" type="checkbox" checked> Enunciado adherido al plano π</label>
+<label class="check">Opacidad <input type="range" style="width:100px" id="sheetOpacity" min="10" max="100" step="5" value="25"><output id="sheetValue">25 %</output></label><div class="buttons"><button class="btn" data-tex="drawing">Zona gráfica</button><button class="btn" data-tex="full">Página completa</button></div></div>
     <div class="control-col"><div class="kicker">Capas espaciales</div><label class="check"><input id="planeOn" type="checkbox" checked> Mostrar planos π y π′</label><label class="check"><input id="srcOn" type="checkbox" checked> Figura original (azul)</label><label class="check"><input id="dstOn" type="checkbox" checked> Figura homóloga espacial (naranja)</label><label class="check"><input id="rayOn" type="checkbox" checked> Proyectantes desde S₃D</label><label class="check"><input id="foldOn" type="checkbox"> Solución abatida sobre el enunciado</label><label class="check"><input id="centerOn" type="checkbox"> Centro proyector espacial S₃D</label><div class="rangebox"><label for="theta">Giro del plano imagen π′: <span id="thetaValue">55°</span></label><input id="theta" type="range" min="25" max="80" value="55" step="1"></div></div>
    </div>
   </section>
@@ -148,7 +149,7 @@ function draw3(){[cw3,ch3]=resize(SCENE,c3);pxBase=Math.min(cw3/12,ch3/8);const 
  const sourceCorners=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(pointWorld);
  const imageCorners=[[270,122],[1040,122],[1040,648],[270,648]].map(rotatedImageWorld);
  if(cfg.planeOn){planeFill(sourceCorners,'#e6eff5',.9);planeFill(imageCorners,'#82c9e4',.16)}
- renderTex();
+ ctx.save();ctx.globalAlpha=Number($('sheetOpacity').value)/100;renderTex();ctx.restore();
  if(cfg.planeOn){draw3line(ctx,pointWorld([240,621]),pointWorld([1150,621]),'#577a8d',2.4);if(cfg.labelsOn){draw3label(ctx,pointWorld([1130,621]),'e','#3c687e',6,-8);draw3label(ctx,rotatedImageWorld([300,220]),'π′','#178eb7',5,-7);if(!cfg.texOn)draw3label(ctx,pointWorld([330,570]),'π','#547489',5,-7)}}
  if(cfg.srcOn){draw3poly(ctx,verts.map(pointWorld),'#167da7',2.5,'rgba(31,137,178,.055)');if(model.step>=1)draw3label(ctx,pointWorld(A),'S=A','#af5282',7,-11);}
  if(cfg.dstOn&&model.step>=3){draw3poly(ctx,dst.map(rotatedImageWorld),'#e87936',model.step>=6?3:1.7,model.step>=6?'rgba(234,118,48,.16)':null);if(model.step>=3)draw3label(ctx,rotatedImageWorld(D1),'D′','#dc7736');}
@@ -166,7 +167,7 @@ function projectedBBox(points){let xs=[],ys=[];for(const p of points){let q=proj
 function scenePoints(){let crop=model.texCrop==='full'?[0,0,1409,660]:[315,135,720,514], [x,y,w,h]=crop;let a=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(pointWorld);if(model.step>=3)a.push(...dst.map(rotatedImageWorld));if(cfg.centerOn)a.push(S3());return a}
 function fit3(){const pts=scenePoints();model.pan3=[0,0];model.zoom3=1;let mid=[0,0,0];pts.forEach(p=>{for(let i=0;i<3;i++)mid[i]+=p[i]});mid=mid.map(v=>v/pts.length);model.focus=mid;let bb=projectedBBox(pts);let scale=Math.min((cw3*.83)/(bb.maxX-bb.minX),(ch3*.79)/(bb.maxY-bb.minY),2.7);model.zoom3=Math.max(.17,Math.min(2.7,scale));bb=projectedBBox(pts);model.pan3=[cw3/2-(bb.minX+bb.maxX)/2,ch3/2-(bb.minY+bb.maxY)/2];renderAll()}
 function zoom3(mult,pt){let old=model.zoom3,now=Math.max(.10,Math.min(6,old*mult)),p=pt||[cw3/2,ch3/2],r=now/old;model.pan3=[p[0]-cw3/2-(p[0]-cw3/2-model.pan3[0])*r,p[1]-ch3/2-(p[1]-ch3/2-model.pan3[1])*r];model.zoom3=now;draw3()}
-function setView(view){document.querySelectorAll('[data-view]').forEach(e=>e.classList.toggle('selected',e.dataset.view===view));if(view==='top'){model.camYaw=0;model.camElev=Math.PI/2;model.texCrop='full';cfg.texOn=true;cfg.foldOn=true;}else if(view==='iso'){model.camYaw=-.68;model.camElev=.70;model.texCrop='drawing';cfg.foldOn=false;}else{model.camYaw=0;model.camElev=.09;model.texCrop='drawing';cfg.foldOn=false;}$('texOn').checked=cfg.texOn;$('foldOn').checked=cfg.foldOn;updateTexButtons();fit3()}
+function setView(view){document.querySelectorAll('[data-view]').forEach(e=>e.classList.toggle('selected',e.dataset.view===view));if(view==='top'){model.camYaw=0;model.camElev=Math.PI/2;model.texCrop='full';cfg.foldOn=true;}else if(view==='iso'){model.camYaw=-.68;model.camElev=.70;model.texCrop='drawing';cfg.foldOn=false;}else{model.camYaw=0;model.camElev=.09;model.texCrop='drawing';cfg.foldOn=false;}$('texOn').checked=cfg.texOn;$('foldOn').checked=cfg.foldOn;updateTexButtons();fit3()}
 function updateTexButtons(){document.querySelectorAll('[data-tex]').forEach(b=>b.classList.toggle('selected',b.dataset.tex===model.texCrop))}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 document.querySelectorAll('[data-tex]').forEach(b=>b.addEventListener('click',()=>{model.texCrop=b.dataset.tex;updateTexButtons();fit3()}));
@@ -197,9 +198,24 @@ window.addEventListener('resize',()=>{fit2('drawing');fit3()});
 const tolerance=1e-7;
 function eq(p,q){return Math.hypot(p[0]-q[0],p[1]-q[1])<tolerance}
 function validate(){if(!(eq(hom(A),A)&&eq(hom(B),B)&&eq(hom(C),C)&&eq(hom(D),D1)))throw new Error('La homología no respeta las condiciones de partida');for(const p of verts){let r=reference(p);if(r.calc&&!eq(r.calc,r.dest))throw new Error('Fallo en construcción geométrica sobre el eje');}for(const p of verts){let u=worldProject(pointWorld(p)),q=rotatedImageWorld(hom(p));if(Math.hypot(...u.map((v,i)=>v-q[i]))>1e-7)throw new Error('Modelo espacial incoherente');}}
+$('sheetOpacity').oninput=()=>{$('sheetValue').textContent=$('sheetOpacity').value+' %';draw3()};
 validate();window.visorA1={model,verts,dst,hom,reference,fit2,fit3,setView,setStep,validate};
 setStep(0);if(original.complete&&original.naturalWidth){fit2('drawing');setView('iso')}
 })();
 </script>
+<script src="../../../Visor3D/personalizacion/configuracion.js"></script>
+<script>
+(()=>{
+ const prefs=window.PAU_VISOR_CONFIG?.visualizacion;
+ if(!prefs)return;
+ const on=document.getElementById('texOn'),alpha=document.getElementById('sheetOpacity');
+ if(Number.isFinite(prefs.sheetOpacity)){
+   alpha.value=String(prefs.sheetOpacity);
+   alpha.dispatchEvent(new Event('input'));
+ }
+ if(typeof prefs.sheet3D==='boolean'&&on.checked!==prefs.sheet3D)on.click();
+})();
+</script>
+<script src="../../../Visor3D/componentes/pantalla_completa_3d.js"></script>
 </body>
 </html>

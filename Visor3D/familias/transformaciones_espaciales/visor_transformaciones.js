@@ -35,6 +35,27 @@
   const img=new Image(),official=new Image(),criteria=new Image();
   img.src=asset('enunciado_expandido.png');official.src=asset('solucion_oficial.png');criteria.src=asset('criterios.png');
   img.onload=()=>drawProjection();
+  const sheet=window.PAULaminaVistas?.($('resetView').parentNode,img,draw3D,'El enunciado permanece fijo en PH y PV al plegar la pletina.');
+  if(sheet){
+    const fit=document.createElement('button');
+    fit.className='view-btn';
+    fit.textContent='Encuadrar lámina';
+    $('sheetShow').closest('div').appendChild(fit);
+    fit.onclick=()=>{
+      if(!$('sheetShow').checked)$('sheetShow').click();
+      const {w,h,origenX:x,lineaTierraY:t}=cfg.image;
+      zoom=1;panX=panY=0;
+      const corners=[-x,w-x].flatMap(a=>[[a,0,t],[a,0,0],[a,h-t,0]]);
+      const points=corners.concat(Object.values(currentVertices())).map(p2);
+      const size=[scene.clientWidth,scene.clientHeight];
+      const min=size.map((_,i)=>Math.min(...points.map(p=>p[i])));
+      const max=size.map((_,i)=>Math.max(...points.map(p=>p[i])));
+      zoom=.91*Math.min(...size.map((n,i)=>n/(max[i]-min[i])));
+      const {cx,cy}=orbit();
+      [panX,panY]=size.map((n,i)=>n/2-[cx,cy][i]-zoom*((min[i]+max[i])/2-[cx,cy][i]));
+      draw3D();
+    };
+  }
   let C3D={};
   const fixedPoly=cfg.geometria.poligonoFijo,mobilePoly=cfg.geometria.poligonoMovil;
   function currentVertices(){
@@ -162,6 +183,9 @@
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     if(showOrbit){const b=orbit();ctx.save();ctx.strokeStyle='#f2be75';ctx.lineWidth=1.3;ctx.setLineDash([7,8]);ctx.beginPath();ctx.arc(b.cx,b.cy,b.radius,0,Math.PI*2);ctx.stroke();ctx.restore();}
     if(vis.pv)drawPlane('PV');if(vis.ph)drawPlane('PH');
+    const {w,h,origenX:x0,lineaTierraY:lt}=cfg.image;
+    if(vis.pv)sheet?.paint(ctx,p2,[0,0,w,lt],(x,y)=>[x-x0,0,lt-y]);
+    if(vis.ph)sheet?.paint(ctx,p2,[0,lt,w,h-lt],(x,y)=>[x-x0,y-lt,0]);
     const V=currentVertices();
     if(vis.original && angle>0){drawPolyline(mobilePoly.map(k=>vertices[k]),'#a4b9d4',1.6,[6,6],true,.7);}
     const faces=[];

@@ -49,10 +49,16 @@
     el.dispatchEvent(new Event('input',{bubbles:true}));
     return true;
   }
-  function sheet3d(visible){
-    const el=document.querySelector('#pau-lam-global-panel input[data-lam="show"]');
+  function sheet3d(visible,alpha){
+    const el=document.querySelector('#pau-lam-global-panel input[data-lam="show"]')||$('sheetShow')||$('sheetVisible')||$('chkLayer');
     if(!el)return false;
-    if(el.checked!==visible)el.click();
+    if(alpha!=null){
+      const slider=$('pau-lam-opacity')||$('sheetOpacity')||$('sheetAlpha')||$('layerOpacity');
+      if(!slider)return false;
+      slider.value=String(alpha);
+      slider.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+    if(visible!=null&&el.checked!==visible)el.click();
     if(visible){
       const split=document.querySelector('#pau-lam-global-panel input[data-lam="mode"][value="split"]');
       if(split&&!split.checked)split.click();
@@ -76,19 +82,19 @@
     solutionOverlay
   };
   function apply(){
-    const names=Object.keys(rules);
+    const names=ownScript.hasAttribute('data-sheet-only')?[]:Object.keys(rules);
     for(const key of names){
       const value=get(key);
       if(value===null||value===undefined)continue;
       try{rules[key](value)}catch(e){console.warn('PAU preferencias: no aplicado '+key,e)}
     }
-    const sheet=get('sheet3D');
-    if(sheet!==null&&sheet!==undefined){
-      if(!sheet3d(sheet)){
+    const sheet=get('sheet3D'),alpha=get('sheetOpacity');
+    if(sheet!=null||alpha!=null){
+      if(!sheet3d(sheet,alpha)){
         // La lámina es un componente opcional que puede terminar de cargar
         // después del motor; observarla sin interferir en su ciclo de dibujo.
         const node=$('app')||document.body;
-        let obs=new MutationObserver(()=>{if(sheet3d(sheet))obs.disconnect()});
+        let obs=new MutationObserver(()=>{if(sheet3d(sheet,alpha))obs.disconnect()});
         obs.observe(node,{childList:true,subtree:true});
         setTimeout(()=>obs.disconnect(),5000);
       }

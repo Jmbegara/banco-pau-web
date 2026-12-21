@@ -57,7 +57,7 @@
      if(!small){small=document.createElement('small');small.className='paubrand-added-center';originalBrand.appendChild(small)}
      small.textContent=settings.center||'';
    }
-   if(!header.querySelector('.paubrand-settings-link')){
+   if(!settings.publicSite && !header.querySelector('.paubrand-settings-link')){
      const link=document.createElement('a');link.className='paubrand-settings-link';
      link.href=new URL('ajustes.html',base).href;link.textContent='⚙ Ajustes';
      link.title='Abre ABRIR_AJUSTES_VISOR3D.cmd para poder guardar los cambios';

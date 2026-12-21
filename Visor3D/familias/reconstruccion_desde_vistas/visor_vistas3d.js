@@ -39,6 +39,7 @@ $('hiddenEdges').onchange=e=>{showHidden=e.target.checked;drawAll()};
 $('toggleOriginal').onclick=()=>{showOriginal=!showOriginal;$('toggleOriginal').textContent=showOriginal?'Ocultar enunciado':'Mostrar enunciado';drawOverlay()};
 $('toggleSolution').onclick=()=>{showSolution=!showSolution;updateSteps();drawOverlay()};
 $('expand').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else $('sourceframe').requestFullscreen?.()};
+const sheet=window.PAULaminaVistas?.($('railShow').parentNode,source,draw3d,'Planta en XY, alzado en XZ y perfil en YZ.',true);
 source.onload=drawOverlay;source.onerror=()=>{console.warn('Imagen del enunciado no encontrada');drawOverlay()};
 const railButtons=document.querySelectorAll('.rail-tab');
 railButtons.forEach(b=>b.onclick=()=>{railButtons.forEach(z=>z.classList.toggle('is-active',z===b));['enunciado','construction','details'].forEach(s=>{$('pane-'+s).hidden=s!==b.dataset.tab})});
@@ -114,6 +115,14 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])cv.addEvent
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.48,Math.min(4.5,zoom*Math.exp(-e.deltaY*.001)));draw3d()},{passive:false});cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});cv.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});
 function faceDrawOrder(){let out=[];for(const p of parts){if(!visibleLevel(p.layer))continue;for(let ti=0;ti<p.triangles.length;ti++){const t=p.triangles[ti];const avg=t.reduce((a,b)=>plus(a,b),[0,0,0]).map(x=>x/3);out.push({q:t,depth:dot(minus(avg,target),cam.look),color:p.color,layer:p.layer})}}out.sort((a,b)=>a.depth-b.depth);return out}
 function draw3d(){const [w,h]=resize();updateCamera(w,h);rebuildMesh();ctx.clearRect(0,0,w,h);
+ // Las tres vistas comparten módulo en el original. X crece hacia abajo en planta.
+ if(sheet&&data.laminas){
+   const {modulo:m,planta,alzado,perfil}=data.laminas;
+   const gap=sheet.separated()?1.35:0;
+   sheet.paint(ctx,project,planta.rect,(x,y)=>[(y-planta.oy)/m,(planta.ox-x)/m,-gap]);
+   sheet.paint(ctx,project,alzado.rect,(x,y)=>[(x-alzado.ox)/m,-gap,(alzado.oy-y)/m]);
+   sheet.paint(ctx,project,perfil.rect,(x,y)=>[-gap,(perfil.ox-x)/m,(perfil.oy-y)/m]);
+ }
  if(enabled.showAxes){const o=[0,0,0];line3(o,[6.8,0,0],'#da8090',1.35);line3(o,[0,4.2,0],'#70d7bb',1.35);line3(o,[0,0,4],'#92bffe',1.35);label3('X',[6.8,0,0],'#f5b5bd');label3('Y',[0,4.2,0],'#a5e9d6');label3('Z',[0,0,4],'#a5d4ff')}
  if(enabled.showGuide&&stage>=2){for(const p of parts.slice(0,1)){for(let i=0;i<p.bottom.length;i++)line3(p.bottom[i],p.bottom[(i+1)%p.bottom.length],'#d4e8f8',1.2,[4,6])}}
  if(enabled.showFaces&&stage>=3){for(const f of faceDrawOrder()){const bright=Math.max(.4,Math.abs(dot(unit(cross(minus(f.q[1],f.q[0]),minus(f.q[2],f.q[0]))),cam.look)));polygon3(f.q,rgba(f.color,opacity/100,.73+.27*bright))}}

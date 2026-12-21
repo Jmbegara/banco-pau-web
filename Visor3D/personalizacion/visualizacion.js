@@ -6,7 +6,7 @@
   'use strict';
   const fields={
     planePH:'boolean',planePV:'boolean',orbit:'boolean',labels:'boolean',
-    projectPH:'boolean',projectPV:'boolean',sheet3D:'boolean',solutionOverlay:'boolean',surfaceOpacity:'number'
+    projectPH:'boolean',projectPV:'boolean',sheet3D:'boolean',sheetOpacity:'number',solutionOverlay:'boolean',surfaceOpacity:'number'
   };
   const local=Object.create(null);
   const listeners=new Set();
